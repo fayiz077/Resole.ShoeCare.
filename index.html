@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resole | Premium Shoe Care Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --primary-teal: #1a4d4d;
+            --cream: #f5f5dc;
+            --gold: #2d9e9e;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5dc;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Intro Animation Styles */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .logo-container {
+            text-align: center;
+            opacity: 0;
+        }
+        
+        .logo-text {
+            font-size: 6rem;
+            font-weight: 700;
+            color: #f5f5dc;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .shoe-icon {
+            font-size: 5rem;
+            transform: rotate(-15deg);
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            color: #2d9e9e;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+        
+        .particles {
+            display: none;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            opacity: 0;
+            visibility: hidden;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 0;
+        }
+        
+        .nav-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(245, 245, 220, 0.1);
+            transform: translateY(-100%);
+        }
+        
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f5f5dc;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, rgba(26, 77, 77, 0.1), rgba(26, 77, 77, 0.05));
+            border: 1px solid rgba(245, 245, 220, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #2d6a6a;
+            box-shadow: 0 20px 40px rgba(26, 77, 77, 0.4);
+        }
+        
+        .before-after-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            cursor: col-resize;
+        }
+        
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #2d9e9e;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 20px #1a4d4d;
+        }
+        
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: #2d9e9e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0a0a;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact-btn {
+            background: linear-gradient(135deg, #1a4d4d 0%, #2d6a6a 100%);
+            border: 1px solid #2d6a6a;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+        
+        .contact-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(26, 77, 77, 0.4);
+        }
+        
+        .location-tag {
+            background: linear-gradient(135deg, #1a4d4d 0%, #2d6a6a 100%);
+            border: 1px solid #2d6a6a;
+            color: #2d9e9e;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 77, 77, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .phone-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(26, 77, 77, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(26, 77, 77, 0); }
+        }
+        
+        /* 3D Shoe Promo Section */
+        .shoe-promo-section {
+            perspective: 1500px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 40%, rgba(26, 77, 77, 0.9) 0%, transparent 70%);
+        }
+
+        .shoe-3d-container {
+            position: relative;
+            width: 420px;
+            height: 280px;
+            transform-style: preserve-3d;
+            animation: rotateshoe 6s infinite linear;
+        }
+
+        @keyframes rotateshoe {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .promo-rings {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 2px solid #2d6a6a;
+            border-radius: 50%;
+            animation: pulseRing 3s infinite ease-in-out;
+        }
+        .promo-rings:nth-child(2) { width: 600px; height: 600px; animation-delay: 0.5s; }
+        .promo-rings:nth-child(3) { width: 700px; height: 700px; animation-delay: 1s; }
+        @keyframes pulseRing {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.1; transform: scale(1.1); }
+        }
+
+        .promo-text {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+        }
+        .promo-badge {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #1a4d4d 0%, #2d6a6a 100%);
+            border: 2px solid #2d6a6a;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2d9e9e;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: badgePulse 2s infinite;
+            box-shadow: 0 0 30px #1a4d4d;
+        }
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Animation Overlay -->
+    <div class="intro-overlay" id="intro">
+        <div class="logo-container" id="logoContainer">
+            <div class="logo-text">
+                Resole<span class="shoe-icon">👟</span>
+            </div>
+            <div class="tagline" id="tagline">Where soles meet soul</div>
+        </div>
+    </div>
+
+    <!-- Main Website Content -->
+    <div class="main-content" id="mainContent">
+        
+        <!-- Navigation -->
+        <nav class="nav-header" id="navbar">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="nav-logo">
+                    <span>Resole</span>
+                    <span style="color: #2d9e9e;">👟</span>
+                </div>
+                <div class="hidden md:flex gap-8 text-sm tracking-wider">
+                    <a href="#services" class="hover:text-teal-400 transition-colors">SERVICES</a>
+                    <a href="#gallery" class="hover:text-teal-400 transition-colors">GALLERY</a>
+                    <a href="#locations" class="hover:text-teal-400 transition-colors">LOCATIONS</a>
+                    <a href="#contact" class="hover:text-teal-400 transition-colors">CONTACT</a>
+                </div>
+                <a href="tel:9037886477" class="contact-btn px-6 py-2 rounded-full text-sm font-semibold">
+                    Book Now
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section relative px-4">
+            <div class="hero-bg"></div>
+            
+            <div class="relative z-10 text-center max-w-5xl mx-auto pt-20">
+                <div class="mb-6 opacity-0 hero-anim">
+                    <span class="text-teal-400 tracking-[0.3em] text-sm font-semibold">PREMIUM SHOE CARE STUDIO</span>
+                </div>
+                
+                <h1 class="font-display text-6xl md:text-8xl font-bold mb-6 opacity-0 hero-anim leading-tight">
+                    Give Your Shoes<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-teal-600">A Second Life</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto opacity-0 hero-anim font-light">
+                    Professional cleaning, care, and restoration services across Kerala
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-4 justify-center items-center opacity-0 hero-anim">
+                    <a href="https://wa.me/919037886477" class="contact-btn px-8 py-4 rounded-full text-lg font-semibold flex items-center gap-2">
+                        <span>📱</span> WhatsApp Booking
+                    </a>
+                    <a href="tel:9037886477" class="px-8 py-4 rounded-full border border-teal-500/30 text-teal-400 hover:bg-teal-500/10 transition-all flex items-center gap-2">
+                        <span>📞</span> Call: 90378 86477
+                    </a>
+                </div>
+            </div>
+
+            <div class="scroll-indicator opacity-0 hero-anim">
+                <div class="w-6 h-10 border-2 border-teal-500/30 rounded-full flex justify-center pt-2">
+                    <div class="w-1 h-3 bg-teal-500 rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Shoe Promo Section -->
+        <section class="shoe-promo-section py-24 px-4 relative">
+            <div class="promo-rings"></div>
+            <div class="promo-rings"></div>
+            <div class="promo-rings"></div>
+
+            <div class="shoe-3d-container">
+                <img src="shoe demo model.avif" alt="Shoe" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 60px #1a4d4d);mix-blend-mode:screen;" />
+            </div>
+
+            <div class="promo-text">
+                <div class="promo-badge">Premium Shoe Care</div>
+                <h3 class="text-3xl md:text-4xl font-bold mt-6 text-white">Experience The Difference</h3>
+                <p class="text-gray-400 mt-3 text-lg">Professional restoration &amp; care services</p>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 px-4 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Our Services</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-teal-500 to-transparent mx-auto"></div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="service-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">🧼</div>
+                        <h3 class="text-2xl font-bold mb-3 text-teal-400">Deep Cleaning</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Professional deep cleaning for all shoe types. We remove dirt, stains, and odors using premium, shoe-safe products.
+                        </p>
+                    </div>
+
+                    <div class="service-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">✨</div>
+                        <h3 class="text-2xl font-bold mb-3 text-teal-400">Premium Care</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Conditioning, polishing, and waterproofing treatments to protect and enhance your footwear's longevity.
+                        </p>
+                    </div>
+
+                    <div class="service-card p-8 rounded-2xl">
+                        <div class="text-5xl mb-4">🔄</div>
+                        <h3 class="text-2xl font-bold mb-3 text-teal-400">Restoration</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Complete restoration including sole replacement, color restoration, and structural repairs for worn-out favorites.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before/After Gallery -->
+        <section id="gallery" class="py-24 px-4 bg-black/30">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Transformation Gallery</h2>
+                    <p class="text-gray-400">Swipe to see the magic</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Gallery Item 1 -->
+                    <div class="gallery-item aspect-square bg-gray-800 group cursor-pointer">
+                        <img src="resole bf nd after.jpeg" alt="Before and After Shoe Restoration" class="absolute inset-0 w-full h-full object-cover" />
+                        <div class="gallery-overlay">
+                            <div>
+                                <h4 class="font-bold text-lg">Sneaker Revival</h4>
+                                <p class="text-sm text-gray-300">Deep cleaning & midsole whitening</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2 -->
+                    <div class="gallery-item aspect-square bg-gray-800 group cursor-pointer">
+                        <img src="resole bf nd af 1.jpeg" alt="Before and After Shoe Restoration" class="absolute inset-0 w-full h-full object-cover" />
+                        <div class="gallery-overlay">
+                            <div>
+                                <h4 class="font-bold text-lg">Sole Replacement</h4>
+                                <p class="text-sm text-gray-300">New soles, extended life</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 -->
+                    <div class="gallery-item aspect-square bg-gray-800 group cursor-pointer">
+                        <img src="resole bf nd af 2.jpeg" alt="Before and After Shoe Restoration" class="absolute inset-0 w-full h-full object-cover" />
+                        <div class="gallery-overlay">
+                            <div>
+                                <h4 class="font-bold text-lg">Leather Restoration</h4></h4>
+                                <p class="text-sm text-gray-300">Color restoration & conditioning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Section -->
+        <section id="locations" class="py-24 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Service Locations</h2>
+                    <p class="text-gray-400">We serve multiple locations across Kerala</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="location-tag px-6 py-3 rounded-full text-lg font-semibold flex items-center gap-2">
+                        <span>📍</span> Padne
+                    </div>
+                    <div class="location-tag px-6 py-3 rounded-full text-lg font-semibold flex items-center gap-2">
+                        <span>📍</span> Trikarpur
+                    </div>
+                    <div class="location-tag px-6 py-3 rounded-full text-lg font-semibold flex items-center gap-2">
+                        <span>📍</span> Payyannur
+                    </div>
+                    <div class="location-tag px-6 py-3 rounded-full text-lg font-semibold flex items-center gap-2">
+                        <span>📍</span> Madakkara
+                    </div>
+                    <div class="location-tag px-6 py-3 rounded-full text-lg font-semibold flex items-center gap-2">
+                        <span>📍</span> Nileshwar
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <div class="inline-flex items-center gap-4 bg-white/5 px-8 py-4 rounded-2xl border border-white/10">
+                        <div class="text-4xl">🚚</div>
+                        <div class="text-left">
+                            <h4 class="font-bold text-lg">Pick & Delivery Available</h4>
+                            <p class="text-gray-400 text-sm">We pick up your shoes and deliver them back fresh</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 px-4 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-teal-500/5 to-transparent"></div>
+            
+            <div class="max-w-4xl mx-auto relative z-10 text-center">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8">Ready to Refresh?</h2>
+                <p class="text-xl text-gray-300 mb-12">Book your shoe care service today</p>
+                
+                <div class="flex flex-col md:flex-row gap-6 justify-center items-center mb-12">
+                    <a href="tel:9037886477" class="contact-btn phone-pulse px-10 py-5 rounded-full text-2xl font-bold flex items-center gap-3">
+                        <span>📞</span> 90378 86477
+                    </a>
+                </div>
+
+                <div class="flex justify-center gap-6">
+                    <a href="https://instagram.com/resole.shoecare" target="_blank" class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-pink-600 transition-all hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/919037886477" class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center hover:bg-green-600 transition-all hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="white">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="mt-16 pt-8 border-t border-white/10">
+                    <p class="text-gray-500 text-sm">© 2025 Resole Shoe Care. Where soles meet soul.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // GSAP Animation Timeline
+        const tl = gsap.timeline();
+
+        // Intro Animation
+        tl.to('#logoContainer', {
+            opacity: 1,
+            duration: 1,
+            ease: 'power2.out'
+        })
+        .to('#tagline', {
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.out'
+        }, '-=0.3')
+        .to('#intro', {
+            opacity: 0,
+            duration: 0.8,
+            delay: 1.2,
+            ease: 'power2.inOut',
+            onComplete: () => {
+                document.getElementById('intro').style.display = 'none';
+                document.getElementById('mainContent').style.visibility = 'visible';
+                initMainAnimations();
+            }
+        });
+
+        function initMainAnimations() {
+            // Fade in main content
+            gsap.to('#mainContent', {
+                opacity: 1,
+                duration: 0.5
+            });
+
+            // Navigation slide down
+            gsap.to('#navbar', {
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: 0.2
+            });
+
+            // Hero elements stagger
+            gsap.to('.hero-anim', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: 'power3.out',
+                delay: 0.4
+            });
+        }
+
+        // Scroll animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animate service cards on scroll
+        gsap.utils.toArray('.service-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: 'power3.out'
+            });
+        });
+
+        // Animate gallery items
+        gsap.utils.toArray('.gallery-item').forEach((item, i) => {
+            gsap.from(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                scale: 0.8,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: 'back.out(1.7)'
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Interactive before/after effect on gallery hover
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const beforeDiv = item.querySelector('.bg-gray-700').parentElement;
+                if (beforeDiv) {
+                    beforeDiv.style.clipPath = `inset(0 ${100 - x}% 0 0)`;
+                }
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                const beforeDiv = item.querySelector('.bg-gray-700').parentElement;
+                if (beforeDiv) {
+                    beforeDiv.style.clipPath = 'inset(0 50% 0 0)';
+                }
+            });
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</body>
+</html>
